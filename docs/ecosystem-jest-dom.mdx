@@ -4,14 +4,21 @@ title: jest-dom
 ---
 
 [`jest-dom`][gh] is a companion library for Testing Library that provides custom
-DOM element matchers for Jest
+DOM element matchers for Jest and Vitest.
+
+For Vitest, use the [Vitest setup and compatibility guide][gh-vitest] to choose
+a compatible jest-dom version, and check that version's Node.js requirements
+before installing. Then import `@testing-library/jest-dom/vitest` in a setup
+file listed in your Vitest config's `setupFiles`.
+
+For Jest, install the package:
 
 ```bash npm2yarn
 npm install --save-dev @testing-library/jest-dom
 ```
 
-Then follow [usage section][gh-usage] from jest-dom's documentation to add the
-matchers to Jest.
+Then follow the [usage section][gh-usage] from jest-dom's documentation to add
+the matchers to Jest.
 
 ```jsx
 import {screen} from '@testing-library/dom'
@@ -38,3 +45,4 @@ Check out [jest-dom's documentation][gh] for a full list of available matchers.
 
 [gh]: https://github.com/testing-library/jest-dom
 [gh-usage]: https://github.com/testing-library/jest-dom#usage
+[gh-vitest]: https://github.com/testing-library/jest-dom#with-vitest
