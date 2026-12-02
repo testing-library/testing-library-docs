@@ -314,39 +314,31 @@ expect(getByDataCy('my-component')).toHaveTextContent('Hello')
 
 ### Configuring Jest with Test Utils
 
-To make your custom test file accessible in your Jest test files without using
-relative imports (`../../test-utils`), add the folder containing the file to the
-Jest `moduleDirectories` option.
-
-This will make all the `.js` files in the test-utils directory importable
-without `../`.
+If your custom test utilities are in `src/utils/test-utils.js`, you can import
+them as `test-utils` from any Jest test by mapping the import to that file.
 
 ```diff title="my-component.test.js"
 - import { render, fireEvent } from '../test-utils';
 + import { render, fireEvent } from 'test-utils';
 ```
 
-```diff title="jest.config.js"
+```js title="jest.config.js"
 module.exports = {
-  moduleDirectories: [
-    'node_modules',
-+   // add the directory with the test-utils.js file, for example:
-+   'utils', // a utility folder
-+    __dirname, // the root directory
-  ],
+  moduleNameMapper: {
+    '^test-utils$': '<rootDir>/src/utils/test-utils',
+  },
   // ... other options ...
 }
 ```
 
-If you're using TypeScript, merge this into your `tsconfig.json`. If you're
-using Create React App without TypeScript, save this to `jsconfig.json` instead.
+Jest uses this mapping when running tests. For editor support, add the matching
+path to your root `tsconfig.json` or `jsconfig.json`:
 
 ```json title="tsconfig.json"
 {
   "compilerOptions": {
-    "baseUrl": "src",
     "paths": {
-      "test-utils": ["./utils/test-utils"]
+      "test-utils": ["./src/utils/test-utils"]
     }
   }
 }
