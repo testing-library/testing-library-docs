@@ -57,10 +57,11 @@ For more information, see
 
 - **waitFor** (Promise) retry function within until it stops throwing or times
   out.
-- **waitForElement** (Promise) retry function or array of functions and return
-  the result.
-- `findBy` and `findAllBy` queries are async and retry until either a timeout or
-  if the query returns successfully; they wrap `waitForElement`.
+- **waitForElementToBeRemoved** (Promise) waits for an element or elements that
+  are initially present to be removed from the DOM.
+- `findBy` and `findAllBy` use `waitFor` with the corresponding `getBy` and
+  `getAllBy` queries, respectively. They retry until the query succeeds or times
+  out.
 
 For more information, see
 [DOM Testing Library Async API](dom-testing-library/api-async.mdx).
