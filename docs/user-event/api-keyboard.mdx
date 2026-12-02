@@ -76,6 +76,11 @@ mapping per [`keyboardMap`](options.mdx#keyboardmap) option.
 Currently the different `key` meanings of single keys are treated as different
 keys.
 
+Holding `Shift` sets `event.shiftKey` but does not change the printable
+character you specify. For example, with a text input focused,
+`keyboard('{Shift>}a{/Shift}')` types lowercase `a`. Use uppercase `A` in the
+descriptor to type uppercase text, as shown above.
+
 > Future versions might try to interpolate the modifiers needed to reach a
 > printable key on the keyboard. E.g. Automatically pressing `{Shift}` when
 > CapsLock is not active and `A` is referenced. If you don't wish this behavior,
