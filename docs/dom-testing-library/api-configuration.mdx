@@ -171,6 +171,27 @@ A function that returns the error used when
 [get or find queries](queries/about.mdx#types-of-queries) fail. Takes the error
 message and container object as arguments.
 
+If you want failures without the automatically appended DOM snapshot, return an
+error containing just the message. Put this in your test setup to apply it
+across your tests:
+
+```javascript
+import {configure} from '@testing-library/dom'
+
+configure({
+  getElementError: message => {
+    const error = new Error(message ?? '')
+    error.name = 'TestingLibraryElementError'
+    return error
+  },
+})
+```
+
+Keep the error name so `waitFor` can still format the stack trace as usual. This
+affects errors formatted through `getElementError`, including the default
+`waitFor` timeout handler. It doesn't change `screen.debug()` or remove details
+that are already in the original message.
+
 ### `asyncUtilTimeout`
 
 The global timeout value in milliseconds used by [`waitFor`](api-async#waitfor)
