@@ -57,12 +57,21 @@ await waitFor(() => expect(mockAPI).toHaveBeenCalledTimes(1))
 // ...
 ```
 
-`waitFor` may run the callback a number of times until the timeout is reached.
-Note that the number of calls is constrained by the `timeout` and `interval`
-options.
+`waitFor` may run the callback multiple times before the timeout. With real
+timers, DOM mutations can trigger another check before the next interval.
 
-This can be useful if you have a unit test that mocks API calls and you need to
-wait for your mock promises to all resolve.
+Keep interactions such as clicks outside the callback. For example, clicking a
+button inside `waitFor` can set its loading state, trigger another check while
+the content is still loading, and click the button again. Click once, then wait
+for the result:
+
+```javascript
+fireEvent.click(screen.getByRole('button', {name: 'Load details'}))
+await screen.findByText('Details loaded')
+```
+
+`waitFor` is also useful if you mock API calls and need to wait for their
+promises to resolve.
 
 If you return a promise in the `waitFor` callback (either explicitly or
 implicitly with the `async` syntax), then the `waitFor` utility does not call
