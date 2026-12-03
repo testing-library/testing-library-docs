@@ -99,16 +99,9 @@ possible. With this in mind, we recommend this order of priority:
 
 1. **Queries Accessible to Everyone** Queries that reflect the experience of
    visual/mouse users as well as those that use assistive technology.
-   1. `getByRole`: This can be used to query every element that is exposed in
-      the
-      [accessibility tree](https://developer.mozilla.org/en-US/docs/Glossary/AOM).
-      With the `name` option you can filter the returned elements by their
-      [accessible name](https://www.w3.org/TR/accname-1.1/). This should be your
-      top preference for just about everything. There's not much you can't get
-      with this (if you can't, it's possible your UI is inaccessible). Most
-      often, this will be used with the `name` option like so:
-      `getByRole('button', {name: /submit/i})`. Check the
-      [list of roles](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques#Roles).
+   1. [`getByRole`](queries/byrole.mdx): Prefer this query for most elements
+      because it finds them by the role exposed to users. Use the `name` option
+      to narrow the results by accessible name.
    1. `getByLabelText`: This method is really good for form fields. When
       navigating through a website form, users find elements using label text.
       This method emulates that behavior, so it should be your top preference.
