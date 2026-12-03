@@ -483,7 +483,13 @@ mocha --require @testing-library/react/dont-cleanup-after-each
 
 Alternatively, you could import `@testing-library/react/pure` in all your tests
 that you don't want the `cleanup` to run and the `afterEach` won't be setup
-automatically.
+automatically. When you opt out, call `cleanup` yourself after each test.
+
+The `dont-cleanup-after-each` helper requires `process.env`, so the Node-based
+examples above do not work unchanged in a browser that does not provide it. If
+you bundle your browser tests and want to manage cleanup yourself, import
+`render` and `cleanup` from `@testing-library/react/pure` and register `cleanup`
+with your runner's after-test hook.
 
 ### Auto Cleanup in Mocha's watch mode
 
