@@ -73,6 +73,12 @@ not replace the functionality of these attributes. For example
 its description if `fancy.jpg` could not be loaded. Whether you want to assert
 this functionality in your test or not is up to you.
 
+Not every role gets its accessible name from its contents. For example, a plain
+`<dt>Mass</dt>` has the [`term` role](https://www.w3.org/TR/wai-aria-1.2/#term),
+but its visible text is not automatically its accessible name. To select a
+specific definition term by its visible text, use
+`screen.getByText('Mass', {selector: 'dt'})`.
+
 :::tip input type password
 
 Unfortunately, the spec defines that `<input type="password" />` has no implicit
