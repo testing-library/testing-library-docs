@@ -24,8 +24,14 @@ getByText(
   }): HTMLElement
 ```
 
-This will search for all elements that have a text node with `textContent`
-matching the given [`TextMatch`](queries/about.mdx#textmatch).
+For elements such as `<button>`, `ByText` matches the element's own text against
+the given [`TextMatch`](queries/about.mdx#textmatch), without including text
+from child elements. To find `<button>Save <strong>changes</strong></button>` by
+its full accessible name, use [`ByRole`](queries/byrole.mdx):
+
+```js
+screen.getByRole('button', {name: 'Save changes'})
+```
 
 ```html
 <a href="/about">About ℹ️</a>
