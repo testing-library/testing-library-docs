@@ -201,9 +201,9 @@ export {
   <TabItem value="ts">
 
 ```ts title="custom-queries.ts"
-import {
-  queryHelpers,
-  buildQueries,
+import {buildQueries, queryHelpers} from '@testing-library/react'
+import type {
+  GetErrorFunction,
   Matcher,
   MatcherOptions,
 } from '@testing-library/react'
@@ -217,9 +217,13 @@ const queryAllByDataCy = (
   options?: MatcherOptions | undefined,
 ) => queryHelpers.queryAllByAttribute('data-cy', container, id, options)
 
-const getMultipleError = (c, dataCyValue) =>
-  `Found multiple elements with the data-cy attribute of: ${dataCyValue}`
-const getMissingError = (c, dataCyValue) =>
+type DataCyMatcherArgs = [id: Matcher, options?: MatcherOptions]
+
+const getMultipleError: GetErrorFunction<DataCyMatcherArgs> = (
+  _,
+  dataCyValue,
+) => `Found multiple elements with the data-cy attribute of: ${dataCyValue}`
+const getMissingError: GetErrorFunction<DataCyMatcherArgs> = (_, dataCyValue) =>
   `Unable to find an element with the data-cy attribute of: ${dataCyValue}`
 
 const [
