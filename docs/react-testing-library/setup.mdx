@@ -220,7 +220,8 @@ const queryAllByDataCy = (
 
 type DataCyArgs = [id: Matcher, options?: MatcherOptions]
 
-const getMultipleError: GetErrorFunction<DataCyArgs> = (_, dataCyValue) => `Found multiple elements with the data-cy attribute of: ${dataCyValue}`
+const getMultipleError: GetErrorFunction<DataCyArgs> = (_, dataCyValue) =>
+  `Found multiple elements with the data-cy attribute of: ${dataCyValue}`
 const getMissingError: GetErrorFunction<DataCyArgs> = (_, dataCyValue) =>
   `Unable to find an element with the data-cy attribute of: ${dataCyValue}`
 
