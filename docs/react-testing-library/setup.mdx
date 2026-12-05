@@ -204,6 +204,7 @@ export {
 import {
   queryHelpers,
   buildQueries,
+  GetErrorFunction,
   Matcher,
   MatcherOptions,
 } from '@testing-library/react'
@@ -217,9 +218,11 @@ const queryAllByDataCy = (
   options?: MatcherOptions | undefined,
 ) => queryHelpers.queryAllByAttribute('data-cy', container, id, options)
 
-const getMultipleError = (c, dataCyValue) =>
+type DataCyArgs = [id: Matcher, options?: MatcherOptions]
+
+const getMultipleError: GetErrorFunction<DataCyArgs> = (_, dataCyValue) =>
   `Found multiple elements with the data-cy attribute of: ${dataCyValue}`
-const getMissingError = (c, dataCyValue) =>
+const getMissingError: GetErrorFunction<DataCyArgs> = (_, dataCyValue) =>
   `Unable to find an element with the data-cy attribute of: ${dataCyValue}`
 
 const [
