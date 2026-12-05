@@ -60,10 +60,19 @@ await waitFor(() => expect(mockAPI).toHaveBeenCalledTimes(1))
 `waitFor` may run the callback multiple times before the timeout. With real
 timers, DOM mutations can trigger another check before the next interval.
 
-Keep interactions such as clicks outside the callback. For example, clicking a
-button inside `waitFor` can set its loading state, trigger another check while
-the content is still loading, and click the button again. Click once, then wait
-for the result:
+Keep interactions such as clicks outside the callback. In this example,
+`getByText` throws while the content is still loading, so `waitFor` can retry the
+callback and click the button again:
+
+```javascript
+// Avoid this: each retry can click again.
+await waitFor(() => {
+  fireEvent.click(screen.getByRole('button', {name: 'Load details'}))
+  screen.getByText('Details loaded')
+})
+```
+
+Instead, click once, then wait for the result:
 
 ```javascript
 fireEvent.click(screen.getByRole('button', {name: 'Load details'}))
