@@ -4,14 +4,18 @@ title: jest-dom
 ---
 
 [`jest-dom`][gh] is a companion library for Testing Library that provides custom
-DOM element matchers for Jest
+DOM element matchers for Jest and Vitest.
+
+## Jest
+
+Install the package:
 
 ```bash npm2yarn
 npm install --save-dev @testing-library/jest-dom
 ```
 
-Then follow [usage section][gh-usage] from jest-dom's documentation to add the
-matchers to Jest.
+Then follow the [usage section][gh-usage] from jest-dom's documentation to add
+the matchers to Jest.
 
 ```jsx
 import {screen} from '@testing-library/dom'
@@ -32,9 +36,44 @@ test('uses jest-dom', () => {
 > `getByTestId`). Otherwise the `get*` function could throw an error before your
 > assertion.
 
+## Vitest
+
+See the [upstream Vitest setup guide][gh-vitest] and check the package's Node.js
+requirements before choosing a compatible version. Add the Vitest-specific
+import to a setup file:
+
+```js title="vitest.setup.js"
+import '@testing-library/jest-dom/vitest'
+```
+
+Register that file in your Vitest config and use jsdom for DOM tests:
+
+```js title="vitest.config.js"
+import {defineConfig} from 'vitest/config'
+
+export default defineConfig({
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./vitest.setup.js'],
+  },
+})
+```
+
+With `jsdom` installed, the matchers are available in your tests:
+
+```js title="example.test.js"
+import {expect, test} from 'vitest'
+
+test('uses jest-dom with Vitest', () => {
+  document.body.innerHTML = '<div>Visible Example</div>'
+  expect(document.body.firstElementChild).toBeVisible()
+})
+```
+
 Check out [jest-dom's documentation][gh] for a full list of available matchers.
 
 - [jest-dom on GitHub][gh]
 
 [gh]: https://github.com/testing-library/jest-dom
 [gh-usage]: https://github.com/testing-library/jest-dom#usage
+[gh-vitest]: https://github.com/testing-library/jest-dom#with-vitest
