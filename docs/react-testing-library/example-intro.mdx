@@ -221,13 +221,13 @@ await screen.findByRole('heading')
 ### Assert
 
 ```jsx
-// assert that the alert message is correct using
+// assert that the success message is correct using
 // toHaveTextContent, a custom matcher from jest-dom.
-expect(screen.getByRole('alert')).toHaveTextContent('Oops, failed to fetch!')
+expect(screen.getByRole('heading')).toHaveTextContent('hello there')
 
-// assert that the button is not disabled using
+// assert that the button is disabled using
 // toBeDisabled, a custom matcher from jest-dom.
-expect(screen.getByRole('button')).not.toBeDisabled()
+expect(screen.getByRole('button')).toBeDisabled()
 ```
 
 ### System Under Test
