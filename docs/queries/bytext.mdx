@@ -24,14 +24,16 @@ getByText(
   }): HTMLElement
 ```
 
-For elements such as `<button>`, `ByText` matches the element's own text against
-the given [`TextMatch`](queries/about.mdx#textmatch), without including text
-from child elements. To find `<button>Save <strong>changes</strong></button>` by
-its full accessible name, use [`ByRole`](queries/byrole.mdx):
+This will search for all elements that have a text node with `textContent`
+matching the given [`TextMatch`](queries/about.mdx#textmatch).
 
-```js
-screen.getByRole('button', {name: 'Save changes'})
-```
+> **Note**
+>
+> For most elements, `ByText` matches their own text nodes, not text inside
+> child elements. If text is split across elements, use
+> [`ByRole`](queries/byrole.mdx) with the `name` option for elements named by
+> their content, or use a `TextMatch` function that checks the element's
+> `textContent`.
 
 ```html
 <a href="/about">About ℹ️</a>
