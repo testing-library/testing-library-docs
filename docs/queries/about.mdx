@@ -350,6 +350,14 @@ behaviour:
 
 #### Normalization Examples
 
+Normalization applies to the DOM text, not to a string matcher. For example,
+when an element contains `First line\nSecond line` as a single text node, use a
+space in the matcher to match the normalized text:
+
+```javascript
+screen.getByText('First line Second line')
+```
+
 To perform a match against text without trimming:
 
 ```javascript
