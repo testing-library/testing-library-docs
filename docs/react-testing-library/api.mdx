@@ -473,7 +473,10 @@ Note that the value is held in `result.current`. Think of `result` as a
 
 ### `rerender`
 
-Renders the previously rendered render-callback with the new props:
+Renders the previously rendered render-callback with the new props. These props
+are passed to the callback, not to the `wrapper` component.
+
+For example, to pass new props to the render callback:
 
 ```jsx
 import {renderHook} from '@testing-library/react'
