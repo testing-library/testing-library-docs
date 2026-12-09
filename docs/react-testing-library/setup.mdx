@@ -251,7 +251,9 @@ You can then override and append the new queries via the render function by
 passing a [`queries`](api.mdx#render-options) option.
 
 If you want to add custom queries globally, you can do this by defining your
-customized `render`, `screen` and `within` methods:
+customized `render`, `screen` and `within` methods. Spread the original `screen`
+into the custom one to retain helpers such as `screen.debug()` and
+`screen.logTestingPlaygroundURL()`:
 
   <Tabs groupId="test-utils" defaultValue="js" values={[ {label: 'JavaScript',
   value: 'js'}, {label: 'TypeScript', value: 'ts'}, ]}>
@@ -259,7 +261,7 @@ customized `render`, `screen` and `within` methods:
   <TabItem value="js">
 
 ```js title="test-utils.js"
-import {render, queries, within} from '@testing-library/react'
+import {render, queries, screen, within} from '@testing-library/react'
 import * as customQueries from './custom-queries'
 
 const allQueries = {
@@ -267,7 +269,7 @@ const allQueries = {
   ...customQueries,
 }
 
-const customScreen = within(document.body, allQueries)
+const customScreen = {...screen, ...within(document.body, allQueries)}
 const customWithin = element => within(element, allQueries)
 const customRender = (ui, options) =>
   render(ui, {queries: allQueries, ...options})
@@ -284,7 +286,13 @@ export {customScreen as screen, customWithin as within, customRender as render}
   <TabItem value="ts">
 
 ```ts title="test-utils.ts"
-import {render, queries, within, RenderOptions} from '@testing-library/react'
+import {
+  render,
+  queries,
+  screen,
+  within,
+  RenderOptions,
+} from '@testing-library/react'
 import * as customQueries from './custom-queries'
 import {ReactElement} from 'react'
 
@@ -293,7 +301,7 @@ const allQueries = {
   ...customQueries,
 }
 
-const customScreen = within(document.body, allQueries)
+const customScreen = {...screen, ...within(document.body, allQueries)}
 const customWithin = (element: ReactElement) => within(element, allQueries)
 const customRender = (
   ui: ReactElement,
