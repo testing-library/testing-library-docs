@@ -99,8 +99,8 @@ possible. With this in mind, we recommend this order of priority:
 
 1. **Queries Accessible to Everyone** Queries that reflect the experience of
    visual/mouse users as well as those that use assistive technology.
-   1. `getByRole`: This can be used to query every element that is exposed in
-      the
+   1. [`getByRole`](queries/byrole.mdx): This can be used to query every element
+      that is exposed in the
       [accessibility tree](https://developer.mozilla.org/en-US/docs/Glossary/AOM).
       With the `name` option you can filter the returned elements by their
       [accessible name](https://www.w3.org/TR/accname-1.1/). This should be your
@@ -109,29 +109,31 @@ possible. With this in mind, we recommend this order of priority:
       often, this will be used with the `name` option like so:
       `getByRole('button', {name: /submit/i})`. Check the
       [list of roles](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques#Roles).
-   1. `getByLabelText`: This method is really good for form fields. When
-      navigating through a website form, users find elements using label text.
-      This method emulates that behavior, so it should be your top preference.
-   1. `getByPlaceholderText`:
+   1. [`getByLabelText`](queries/bylabeltext.mdx): This method is really good
+      for form fields. When navigating through a website form, users find
+      elements using label text. This method emulates that behavior, so it
+      should be your top preference.
+   1. [`getByPlaceholderText`](queries/byplaceholdertext.mdx):
       [A placeholder is not a substitute for a label](https://www.nngroup.com/articles/form-design-placeholders/).
       But if that's all you have, then it's better than alternatives.
-   1. `getByText`: Outside of forms, text content is the main way users find
-      elements. This method can be used to find non-interactive elements (like
-      divs, spans, and paragraphs).
-   1. `getByDisplayValue`: The current value of a form element can be useful
-      when navigating a page with filled-in values.
+   1. [`getByText`](queries/bytext.mdx): Outside of forms, text content is the
+      main way users find elements. This method can be used to find
+      non-interactive elements (like divs, spans, and paragraphs).
+   1. [`getByDisplayValue`](queries/bydisplayvalue.mdx): The current value of a
+      form element can be useful when navigating a page with filled-in values.
 1. **Semantic Queries** HTML5 and ARIA compliant selectors. Note that the user
    experience of interacting with these attributes varies greatly across
    browsers and assistive technology.
-   1. `getByAltText`: If your element is one which supports `alt` text (`img`,
-      `area`, `input`, and any custom element), then you can use this to find
-      that element.
-   1. `getByTitle`: The title attribute is not consistently read by
-      screenreaders, and is not visible by default for sighted users
+   1. [`getByAltText`](queries/byalttext.mdx): If your element is one which
+      supports `alt` text (`img`, `area`, `input`, and any custom element), then
+      you can use this to find that element.
+   1. [`getByTitle`](queries/bytitle.mdx): The title attribute is not
+      consistently read by screenreaders, and is not visible by default for
+      sighted users
 1. **Test IDs**
-   1. `getByTestId`: The user cannot see (or hear) these, so this is only
-      recommended for cases where you can't match by role or text or it doesn't
-      make sense (e.g. the text is dynamic).
+   1. [`getByTestId`](queries/bytestid.mdx): The user cannot see (or hear)
+      these, so this is only recommended for cases where you can't match by role
+      or text or it doesn't make sense (e.g. the text is dynamic).
 
 ## Using Queries
 
