@@ -454,6 +454,34 @@ With mocha, the test command would look something like this:
 mocha --require global-jsdom/register
 ```
 
+### Node.js test runner
+
+If you're using Node.js's built-in test runner, preload `global-jsdom/register`
+so the DOM is available before Testing Library is imported:
+
+```bash
+node --require global-jsdom/register --test greeting.test.mjs
+```
+
+The Node.js runner exports `afterEach` from `node:test` instead of providing it
+globally. Register `cleanup` in your test file so renders are removed between
+tests:
+
+```js
+// greeting.test.mjs
+import assert from 'node:assert/strict'
+import {afterEach, test} from 'node:test'
+import {createElement} from 'react'
+import {cleanup, render, screen} from '@testing-library/react'
+
+afterEach(cleanup)
+
+test('renders a greeting', () => {
+  render(createElement('h1', null, 'Hello'))
+  assert.ok(screen.getByRole('heading', {name: 'Hello'}))
+})
+```
+
 ### Skipping Auto Cleanup
 
 [`Cleanup`](api.mdx#cleanup) is called after each test automatically by default
