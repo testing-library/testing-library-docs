@@ -55,6 +55,19 @@ already put in the work to specify the correct aspects of such interaction,
 please consider contributing to this project so that `user-event` might cover
 these cases too.
 
+## Form submission in jsdom
+
+Clicking a submit button with `user.click()` can fire the form's `submit` event
+even when jsdom reports that `requestSubmit()` is not implemented. The message
+is about
+[jsdom's missing default submission behavior](https://github.com/jsdom/jsdom/issues/1937),
+not about whether the `submit` event fired.
+
+If your application handles the form without native submission, assert what its
+`submit` handler does. A handler that calls `event.preventDefault()` cancels the
+default action. If you need to verify native submission or the resulting
+navigation, run that test in a browser.
+
 ## Writing tests with `userEvent`
 
 We recommend invoking [`userEvent.setup()`](setup.mdx) before the component is
