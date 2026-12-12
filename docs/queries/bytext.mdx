@@ -27,6 +27,14 @@ getByText(
 This will search for all elements that have a text node with `textContent`
 matching the given [`TextMatch`](queries/about.mdx#textmatch).
 
+> **Note**
+>
+> For most elements, `ByText` matches their own text nodes, not text inside
+> child elements. If text is split across elements, use
+> [`ByRole`](queries/byrole.mdx) with the `name` option for elements named by
+> their content, or use a `TextMatch` function that checks the element's
+> `textContent`.
+
 ```html
 <a href="/about">About ℹ️</a>
 ```
