@@ -137,11 +137,14 @@ This option allows to opt out of this feature.
 
 ### writeToClipboard
 
-Write selected data to
+Controls whether user-event writes the selection to the
 [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard) when
-a `cut` or `copy` is triggered. The Clipboard API is usually not available to
-test code. Our [`setup()`](setup.mdx) replaces the `navigator.clipboard`
-property with a stub.
+it simulates `cut` or `copy`.
+
+[`setup()`](setup.mdx) replaces `navigator.clipboard` with a stub regardless of
+this option. Setting `writeToClipboard: false` stops user-event's simulated copy
+and cut from writing to the stub; it does not restore the original clipboard or
+prevent your code from calling the stub.
 
 `default` when calling the APIs [directly](setup.mdx#direct-apis): `false`  
 `default` when calling the APIs on an instance from `setup()`: `true`
