@@ -470,6 +470,15 @@ pre {
   max-width: 250px;
 }
 
+/* Preserve the light background for logos with dark artwork. */
+[data-theme='dark'] img[src$='/autodesk.svg'],
+[data-theme='dark'] img[src$='/facebook-open-source.png'],
+[data-theme='dark'] img[src$='/walmart.png'],
+[data-theme='dark'] img[src$='/react-native-128x128.png'] {
+  background-color: #fff;
+  border-radius: 6px;
+}
+
 details.alert {
   --ifm-alert-border-color: var(--ifm-link-color);
   border: none;
