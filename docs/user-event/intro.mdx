@@ -103,3 +103,18 @@ trigger `setup` internally) is
 [still supported in v14](https://testing-library.com/docs/user-event/setup#direct-apis),
 this option exists to ease the migration from v13 to v14, and for simple tests.
 We recommend using the methods on the instances returned by `userEvent.setup()`.
+
+## Form submission in jsdom
+
+In a valid form with a submit button, clicking that button with `user.click()`
+or pressing Enter in a text input with `user.keyboard('{Enter}')` can dispatch
+a `submit` event. If the event isn't canceled, jsdom can log
+`Error: Not implemented: HTMLFormElement's requestSubmit() method` (in older
+versions, `Error: Not implemented: HTMLFormElement.prototype.requestSubmit`).
+The event has already been dispatched; jsdom logs the message when it reaches
+the default submission step because it
+[does not implement navigation](https://github.com/jsdom/jsdom#unimplemented-parts-of-the-web-platform).
+
+If your application handles submission itself, calling `event.preventDefault()`
+in its submit handler skips that step. To verify native form submission or
+navigation, run the test in a browser.
