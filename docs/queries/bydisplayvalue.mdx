@@ -141,8 +141,10 @@ cy.findByDisplayValue('Hello World').should('exist')
 
 ### `select` tags
 
-In case of `select`, this will search for a `<select>` whose selected `<option>`
-matches the given [`TextMatch`](queries/about.mdx#textmatch).
+For a `<select>`, the query matches the text of a selected `<option>` against
+the given [`TextMatch`](queries/about.mdx#textmatch), not the option's `value`
+attribute. For `<select multiple>`, any selected option may match. The result
+is the `<select>`, not the option.
 
 ```html
 <select>
