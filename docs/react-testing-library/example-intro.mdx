@@ -74,12 +74,19 @@ declaratively mock API communication in your tests instead of stubbing
 
 :::
 
-:::note 
+:::note
 
-Our example here uses axios to make its API calls. If your application uses [`fetch()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch) to make its API calls, then be aware that by default JSDOM does not include fetch. If you are using vitest as your test runner, it will be included for you. For jest you may wish to manually polyfill `fetch()` or use the [jest-fixed-jsdom](https://github.com/mswjs/jest-fixed-jsdom) environment which includes fetch. 
+This example uses Axios. MSW can still need web APIs such as `Request` and
+`Response` to start, even if your component never calls `fetch()`.
+
+If Jest's default jsdom environment reports that one of these APIs is missing,
+see [`jest-fixed-jsdom`](https://github.com/mswjs/jest-fixed-jsdom) for a
+workaround that restores Node's implementations. This addresses missing
+globals, not module loading. If your MSW version ships ES modules and Jest
+reports an import syntax error, see
+[Jest's ECMAScript Modules guide](https://jestjs.io/docs/ecmascript-modules).
 
 :::
-
 ```jsx title="__tests__/fetch.test.jsx"
 import React from 'react'
 import {http, HttpResponse} from 'msw'
