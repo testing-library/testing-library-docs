@@ -113,10 +113,7 @@ programmatically (such as `timeStamp`).
 ```javascript
 const myEvent = createEvent.click(node, {button: 2})
 fireEvent(node, myEvent)
-// myEvent.timeStamp can be accessed just like any other properties from myEvent
-// note: The access to the events created by `createEvent` is based on the native event API,
-// Therefore, native properties of HTMLEvent object (e.g. `timeStamp`, `cancelable`, `type`) should be set using Object.defineProperty
-// For more info see: https://developer.mozilla.org/en-US/docs/Web/API/Event
+// Read myEvent.timeStamp after creating the event.
 ```
 
 You can also create generic events:
@@ -128,6 +125,22 @@ fireEvent(
   createEvent('input', input, {
     target: {files: inputFiles},
     ...init,
+  }),
+)
+```
+
+`createEvent` uses the native event constructor. Pass supported options such as
+`cancelable` when you create the event, and read properties such as `timeStamp`
+from the resulting event. The native constructor ignores unrecognized options.
+
+To send custom data, create a `CustomEvent` and pass it to `fireEvent`:
+
+```javascript
+fireEvent(
+  node,
+  new window.CustomEvent('widget-ready', {
+    bubbles: true,
+    detail: {status: 'ready'},
   }),
 )
 ```
