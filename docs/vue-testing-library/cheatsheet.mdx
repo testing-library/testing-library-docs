@@ -29,13 +29,13 @@ A short guide to all the exported functions in `Vue Testing Library`.
 
 |                          | finds by...                      | DOM example                           |
 | ------------------------ | -------------------------------- | ------------------------------------- |
+| **...ByRole**            | ARIA role                        | `<div role="dialog" />`               |
 | **...ByLabelText**       | label or aria-label content      | `<label for="element" />`             |
 | **...ByPlaceholderText** | input placeholder value          | `<input placeholder="name" />`        |
 | **...ByText**            | element text content             | `<p>Lorem ipsum</p>`                  |
 | **...ByDisplayValue**    | form element current value       | Current value of input element        |
 | **...ByAltText**         | img alt attribute                | `<img alt="movie poster" />`          |
 | **...ByTitle**           | title attribute or svg title tag | `<span title="Add" />` or `<title />` |
-| **...ByRole**            | ARIA role                        | `<div role="dialog" />`               |
 | **...ByTestId**          | data-testid attribute            | `<div data-testid="some-message" />`  |
 
 > You can write any combination of Search variants and Search types.
