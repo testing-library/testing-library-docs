@@ -2854,6 +2854,15 @@
       "contributions": [
         "doc"
       ]
+    },
+    {
+      "login": "berktugates",
+      "name": "berktug",
+      "avatar_url": "https://avatars.githubusercontent.com/u/72451462?v=4",
+      "profile": "http://berktugberke.com",
+      "contributions": [
+        "doc"
+      ]
     }
   ],
   "contributorsPerLine": 7,
