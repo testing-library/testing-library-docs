@@ -470,13 +470,14 @@ pre {
   max-width: 250px;
 }
 
-/* Preserve the light background for logos with dark artwork. */
-[data-theme='dark'] img[src$='/autodesk.svg'],
-[data-theme='dark'] img[src$='/facebook-open-source.png'],
-[data-theme='dark'] img[src$='/walmart.png'],
+/* Add a theme-colored backing only to logos with dark artwork. */
+[data-theme='dark'] .logos img[src$='/autodesk.svg'],
+[data-theme='dark'] .logos img[src$='/facebook-open-source.png'],
+[data-theme='dark'] .logos img[src$='/walmart.png'],
 [data-theme='dark'] img[src$='/react-native-128x128.png'] {
-  background-color: #fff;
+  background-color: var(--ifm-color-emphasis-700);
   border-radius: 6px;
+  margin: 3px;
 }
 
 details.alert {
