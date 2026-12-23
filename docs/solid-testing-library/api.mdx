@@ -62,8 +62,8 @@ the reactive behavior; for convenience, we also have `createEffect`, which is
 described in the [`Async methods`](#async-methods) section) has no `container`,
 `baseElement` or queries in its options or return value. Instead, it has an
 `owner` to be used with
-[`runWithOwner`](https://www.solidjs.com/docs/latest/api#runwithowner) if
-required. It also exposes a `cleanup` function, though this is already
+[`runWithOwner`](https://v1.solidjs.com/reference/reactive-utilities/run-with-owner)
+if required. It also exposes a `cleanup` function, though this is already
 automatically called after the test is finished.
 
 ```ts
@@ -96,8 +96,8 @@ otherwise only get `undefined` and wonder why this is the case.
 ## `renderDirective`
 
 Solid.js supports
-[custom directives](https://www.solidjs.com/docs/latest/api#use___), which is a
-convenient pattern to tie custom behavior to elements, so we also have a
+[custom directives](https://v1.solidjs.com/reference/jsx-attributes/use), which
+is a convenient pattern to tie custom behavior to elements, so we also have a
 `renderDirective` call, which augments `renderHook` to take a directive as first
 argument, accept an `initialValue` for the argument and a `targetElement`
 (string, HTMLElement or function returning an HTMLElement) in the `options` and
