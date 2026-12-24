@@ -18,6 +18,13 @@ module.exports = {
     // You should add a lightImage and a darkImage for each theme.
     users: [
       {
+        caption: 'Admiral',
+        darkImage: '/img/users/admiral.svg',
+        lightImage: '/img/users/admiral.svg',
+        infoLink: 'https://meetadmiral.com',
+        pinned: false,
+      },
+      {
         caption: 'Autodesk',
         darkImage: '/img/users/autodesk.svg',
         lightImage: '/img/users/autodesk.svg',
