@@ -41,7 +41,7 @@ render(YourComponent, {myProp: 'value'})
 // pass props and other options to the component
 render(YourComponent, {
   props: {myProp: 'value'},
-  context: new Map([[('theme': 'dark')]]),
+  context: new Map([['theme', 'dark']]),
 })
 ```
 
@@ -191,7 +191,7 @@ Update one or more of the component's props and wait for Svelte to update.
 ```js
 const {rerender} = render(MyComponent, {myProp: 'value'})
 
-await rerender({myProp: 'new value'}))
+await rerender({myProp: 'new value'})
 ```
 
 :::caution
