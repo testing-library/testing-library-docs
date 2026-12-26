@@ -72,10 +72,14 @@ things that must be checked asynchronously.
 The default `container` is the global `document`. Make sure the elements you
 wait for are descendants of `container`.
 
-The default `interval` is `50ms`. However it runs your callback immediately
-before starting the intervals.
+`waitFor` calls your callback immediately. If it throws, `interval` controls how
+often the timer triggers another check (default `50ms`). `timeout` limits the
+total wait (default `1000ms`). Retries don't restart the timeout.
 
-The default `timeout` is `1000ms`.
+Suppose `mockAPI` in the example above is called once after `100ms`. With Jest
+fake timers and the defaults, the assertion runs at `0ms`, `50ms`, and `100ms`,
+then passes. If the mock is never called, passing `{interval: 50, timeout: 100}`
+makes `waitFor` reject after `100ms`.
 
 The default `onTimeout` takes the error and appends the `container`'s printed
 state to the error message which should hopefully make it easier to track down
