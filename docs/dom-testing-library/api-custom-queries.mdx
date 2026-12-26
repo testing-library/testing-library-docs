@@ -90,30 +90,29 @@ and add it here!
 getNodeText(node: HTMLElement)
 ```
 
-Returns the complete text content of an HTML element, removing any extra
-whitespace. The intention is to treat text in nodes exactly as how it is
-perceived by users in a browser, where any extra whitespace within words in the
-html code is not meaningful when the text is rendered.
+Returns the concatenated text of an element's immediate text-node children.
+It does not include text from descendant elements or trim or collapse whitespace.
 
 ```javascript
-// <div>
-//   Hello
-//     World  !
-// </div>
-const text = getNodeText(container.querySelector('div')) // "Hello World !"
+const div = document.createElement('div')
+div.textContent = '  Hello\n World  ! '
+getNodeText(div) // "  Hello\n World  ! "
+
+div.innerHTML = 'Hello, <span>world</span>!'
+getNodeText(div) // "Hello, !"
 ```
 
-This function is also used internally when querying nodes by their text content.
-This enables functions like `getByText` and `queryByText` to work as expected,
-finding elements in the DOM similarly to how users would do.
+This helper is used internally by `getByText` and `queryByText`. These queries
+apply text normalization separately, according to their normalization options.
 
-The function has a special behavior for some input elements:
+The function returns the current `value` property for inputs of type `submit`,
+`button`, and `reset` instead of reading their child text:
 
 ```javascript
 // <input type="submit" value="Send data" />
 // <input type="button" value="Push me" />
+// <input type="reset" value="Reset form" />
 const submitText = getNodeText(container.querySelector('input[type=submit]')) // "Send data"
 const buttonText = getNodeText(container.querySelector('input[type=button]')) // "Push me"
-
-These elements use the attribute `value` and display its value to the user.
+const resetText = getNodeText(container.querySelector('input[type=reset]')) // "Reset form"
 ```
