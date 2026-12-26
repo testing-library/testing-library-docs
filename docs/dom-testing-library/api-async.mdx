@@ -109,6 +109,15 @@ wrapper around the `waitFor` utility.
 The first argument must be an element, array of elements, or a callback which
 returns an element or array of elements.
 
+If more than one element can match while you are waiting, use a `queryAllBy*`
+callback. A single-element query can throw when there are multiple matches, and
+`waitForElementToBeRemoved` can interpret that error as removal. The all-elements
+query returns an empty array only when no matches remain.
+
+```javascript
+await waitForElementToBeRemoved(() => screen.queryAllByText('Loading'))
+```
+
 Here is an example where the promise resolves because the element is removed:
 
 ```javascript
