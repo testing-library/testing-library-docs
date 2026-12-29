@@ -199,6 +199,7 @@ test('delete characters within the selectedRange', () => {
   userEvent.type(input, '{backspace}good')
 
   expect(input).toHaveValue('This is a good example')
+})
 ```
 
 By default, `type` appends to the existing text. To prepend text, reset the
