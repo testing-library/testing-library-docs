@@ -108,7 +108,7 @@ possible. With this in mind, we recommend this order of priority:
       with this (if you can't, it's possible your UI is inaccessible). Most
       often, this will be used with the `name` option like so:
       `getByRole('button', {name: /submit/i})`. Check the
-      [list of roles](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques#Roles).
+      [list of roles](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles).
    1. [`getByLabelText`](queries/bylabeltext.mdx): This method is really good
       for form fields. When navigating through a website form, users find
       elements using label text. This method emulates that behavior, so it
@@ -257,7 +257,7 @@ cy.findByLabelText('Example').should('exist')
 >
 > You need a global DOM environment to use `screen`. If you're using jest, with
 > the
-> [testEnvironment](https://jestjs.io/docs/en/configuration#testenvironment-string)
+> [testEnvironment](https://jestjs.io/docs/configuration#testenvironment-node--jsdom--string)
 > set to `jsdom`, a global DOM environment will be available for you.
 >
 > If you're loading your test with a `script` tag, make sure it comes after the
