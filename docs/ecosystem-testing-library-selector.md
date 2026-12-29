@@ -11,7 +11,7 @@ npm install --save-dev testing-library-selector
 ```
 
 ```typescript
-import {byLabelText, byRole, byTestId} from './selector'
+import {byLabelText, byRole, byTestId} from 'testing-library-selector'
 
 // define reusable selectors
 const ui = {
@@ -28,8 +28,8 @@ const ui = {
 it('example test', async () => {
   // by default elements will be queried against screen
   await ui.submitButton.find()
-  expect(ui.submitButton.query()).not.toBeInDocument()
-  expect(ui.submitButton.get()).toBeInDocument()
+  expect(ui.submitButton.query()).not.toBeInTheDocument()
+  expect(ui.submitButton.get()).toBeInTheDocument()
 
   const containers = ui.container.getAll()
   expect(containers).toHaveLength(3)
