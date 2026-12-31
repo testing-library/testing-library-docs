@@ -515,7 +515,7 @@ await render(AppComponent, {
     // an input
     counterValue: 10,
     // an output
-    send: (value) => { ... }
+    send: (value) => { ... },
     // a public property
     name: 'Tim'
   }
@@ -647,7 +647,7 @@ const {getByText, queryByLabelText} = await render(AppComponent)
 screen.getByRole('heading', {
   name: /api/i,
 })
-queryByLabelText(/First name/i')
+queryByLabelText(/First name/i)
 ```
 
 ### `renderDeferBlock`

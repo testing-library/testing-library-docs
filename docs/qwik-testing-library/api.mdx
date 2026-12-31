@@ -90,19 +90,17 @@ Returns a `DocumentFragment` of your rendered component. This can be useful if
 you need to avoid live bindings and see how your component reacts to events.
 
 ```tsx
-import {component$} from '@builder.io/qwik';
-import {render} from '@testing-library/react';
-import {userEvent} from "@testing-library/user-event";
+import {component$, useSignal} from '@builder.io/qwik'
+import {render} from '@noma.to/qwik-testing-library'
+import {userEvent} from '@testing-library/user-event'
 
 const TestComponent = component$(() => {
-  const count = useSignal(0);
+  const count = useSignal(0)
 
   return (
-    <button onClick$={() => (count.value++))}>
-      Click to increase: {count}
-    </button>
+    <button onClick$={() => count.value++}>Click to increase: {count}</button>
   )
-});
+})
 
 const {getByText, asFragment} = await render(<TestComponent />)
 const firstRender = asFragment()
